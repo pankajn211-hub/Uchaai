@@ -1,0 +1,31 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isVerified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function isImage() {
+      return request.resource.contentType.matches('image/.*') &&
+        request.resource.size < 8 * 1024 * 1024;
+    }
+
+    // Publicly readable homestay and experience photography, writable only by owning user
+    match /homestays/{hostId}/{fileName} {
+      allow read: if true;
+      allow write: if isVerified() && request.auth.uid == hostId && isImage();
+    }
+
+    match /experiences/{hostId}/{fileName} {
+      allow read: if true;
+      allow write: if isVerified() && request.auth.uid == hostId && isImage();
+    }
+
+    // User profile avatars
+    match /avatars/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if isVerified() && request.auth.uid == userId && isImage();
+    }
+  }
+}

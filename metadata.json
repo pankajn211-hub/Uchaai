@@ -1,0 +1,6 @@
+{
+  "name": "Uchaai — Himalayan Village Homestays",
+  "description": "Connect with traditional Himalayan families across Uttarakhand and Himachal Pradesh for authentic village stays, homemade mountain cuisine, and cultural experiences.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

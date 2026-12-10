@@ -1,0 +1,435 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Publicly scoped user profile without sensitive PII",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["traveller", "host"] },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "preferredRegion": { "type": "string", "maxLength": 80 },
+        "accountStatus": { "type": "string", "enum": ["active", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "accountStatus", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Isolated private PII for a user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "emergencyContact": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "HostProfile": {
+      "title": "HostProfile",
+      "description": "Host family onboarding and verification profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "familyName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "primaryHostName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "enum": ["Uttarakhand", "Himachal Pradesh"] },
+        "languagesSpoken": { "type": "array" },
+        "familyStory": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "emergencyPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "idVerificationRef": { "type": "string", "maxLength": 160 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "familyName", "primaryHostName", "village", "district", "state", "familyStory", "verificationStatus", "isDemo", "createdAt", "updatedAt"]
+    },
+    "Homestay": {
+      "title": "Homestay",
+      "description": "Traditional Himalayan village homestay property",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "homestayName": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "hostFamilyName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "district": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "enum": ["Uttarakhand", "Himachal Pradesh"] },
+        "regionSlug": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Traditional Himalayan Homes",
+            "Farmstay Experiences",
+            "Remote Mountain Homestays",
+            "Family-Run Homestays",
+            "Village Heritage Homes",
+            "Riverside Homestays",
+            "Offbeat Mountain Retreats"
+          ]
+        },
+        "description": { "type": "string", "minLength": 20, "maxLength": 2500 },
+        "images": { "type": "array" },
+        "roomImages": { "type": "array" },
+        "totalRooms": { "type": "number" },
+        "maxGuests": { "type": "number" },
+        "roomType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "pricePerNight": { "type": "number" },
+        "facilities": { "type": "array" },
+        "traditionalFoodAvailable": { "type": "boolean" },
+        "mealPlanType": { "type": "string", "enum": ["included", "additional_cost", "self_catering"] },
+        "confirmedDishes": { "type": "array" },
+        "heatingInfo": { "type": "string", "maxLength": 250 },
+        "bathroomInfo": { "type": "string", "maxLength": 250 },
+        "internetInfo": { "type": "string", "maxLength": 200 },
+        "parkingInfo": { "type": "string", "maxLength": 200 },
+        "nearbyAttractions": { "type": "array" },
+        "accessibilityInfo": { "type": "string", "maxLength": 300 },
+        "houseRules": { "type": "array" },
+        "checkInTime": { "type": "string", "maxLength": 40 },
+        "checkOutTime": { "type": "string", "maxLength": 40 },
+        "availableFrom": { "type": "string", "maxLength": 20 },
+        "availableTo": { "type": "string", "maxLength": 20 },
+        "ratingAvg": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["published", "pending_review", "draft", "suspended"] },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostId", "homestayName", "hostFamilyName", "village", "district", "state",
+        "category", "description", "images", "totalRooms", "maxGuests", "roomType",
+        "pricePerNight", "traditionalFoodAvailable", "mealPlanType", "status", "isDemo",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Individual room unit within a homestay",
+      "type": "object",
+      "properties": {
+        "homestayId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roomName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "roomType": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "maxGuests": { "type": "number" },
+        "pricePerNight": { "type": "number" },
+        "bedConfiguration": { "type": "string", "maxLength": 120 },
+        "heatingType": { "type": "string", "maxLength": 120 },
+        "bathroomType": { "type": "string", "maxLength": 120 },
+        "isAvailable": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["homestayId", "hostId", "roomName", "roomType", "maxGuests", "pricePerNight", "isAvailable", "createdAt", "updatedAt"]
+    },
+    "Experience": {
+      "title": "Experience",
+      "description": "Host-led Himalayan cultural or village experience",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "homestayId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Traditional Himalayan Cooking",
+            "Farming and Agriculture",
+            "Village Lifestyle",
+            "Traditional Food Preparation",
+            "Local Festivals and Cultural Activities",
+            "Village Walking Tours",
+            "Mountain Trekking",
+            "Birdwatching and Nature Exploration",
+            "Traditional Handicrafts",
+            "Local Music and Folk Traditions",
+            "Shepherd and Livestock Experiences",
+            "Bonfire and Stargazing"
+          ]
+        },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "state": { "type": "string", "enum": ["Uttarakhand", "Himachal Pradesh"] },
+        "hostFamilyName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 15, "maxLength": 1500 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "duration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "pricePerPerson": { "type": "number" },
+        "maxParticipants": { "type": "number" },
+        "availabilityNote": { "type": "string", "maxLength": 200 },
+        "safetyInfo": { "type": "string", "maxLength": 500 },
+        "voluntaryConsentConfirmed": { "type": "boolean" },
+        "isActive": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "hostId", "title", "category", "village", "state", "hostFamilyName",
+        "description", "duration", "pricePerPerson", "maxParticipants",
+        "voluntaryConsentConfirmed", "isActive", "isDemo", "createdAt", "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Request-based homestay and cultural experience booking",
+      "type": "object",
+      "properties": {
+        "homestayId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "homestayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "village": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "roomId": { "type": "string", "maxLength": 128 },
+        "roomName": { "type": "string", "maxLength": 100 },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "checkIn": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "checkOut": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "nights": { "type": "number" },
+        "guests": { "type": "number" },
+        "selectedExperienceIds": { "type": "array" },
+        "selectedExperienceTitles": { "type": "array" },
+        "baseStayTotal": { "type": "number" },
+        "experiencesTotal": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "specialRequests": { "type": "string", "maxLength": 800 },
+        "alternativeDatesNote": { "type": "string", "maxLength": 400 },
+        "paymentArrangement": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "rejected", "cancelled", "completed"] },
+        "reviewed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "homestayId", "homestayName", "village", "hostId", "travellerId", "travellerName",
+        "checkIn", "checkOut", "nights", "guests", "baseStayTotal", "experiencesTotal",
+        "totalPrice", "status", "reviewed", "createdAt", "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Messaging thread between a traveller and a host",
+      "type": "object",
+      "properties": {
+        "travellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "homestayId": { "type": "string", "maxLength": 128 },
+        "homestayName": { "type": "string", "maxLength": 120 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "lastMessage": { "type": "string", "maxLength": 400 },
+        "unreadByTraveller": { "type": "boolean" },
+        "unreadByHost": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["travellerId", "travellerName", "hostId", "hostName", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a conversation subcollection",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "senderId", "senderName", "text", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Guest review tied to a completed booking",
+      "type": "object",
+      "properties": {
+        "bookingId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "homestayId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "hostId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "travellerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "hospitality": { "type": "number" },
+        "cleanliness": { "type": "number" },
+        "foodQuality": { "type": "number" },
+        "location": { "type": "number" },
+        "culturalExperience": { "type": "number" },
+        "valueForMoney": { "type": "number" },
+        "overallRating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["published", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "bookingId", "homestayId", "hostId", "travellerId", "travellerName",
+        "hospitality", "cleanliness", "foodQuality", "location",
+        "culturalExperience", "valueForMoney", "overallRating", "comment", "status", "createdAt"
+      ]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User saved wishlist item",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemType": { "type": "string", "enum": ["homestay", "destination", "experience"] },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 140 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemType", "itemId", "title", "createdAt"]
+    },
+    "Destination": {
+      "title": "Destination",
+      "description": "Himalayan village destination guide",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "state": { "type": "string", "enum": ["Uttarakhand", "Himachal Pradesh"] },
+        "region": { "type": "string", "maxLength": 80 },
+        "altitude": { "type": "string", "maxLength": 40 },
+        "introduction": { "type": "string", "minLength": 20, "maxLength": 1800 },
+        "localCulture": { "type": "string", "maxLength": 1200 },
+        "bestTimeToVisit": { "type": "string", "maxLength": 200 },
+        "nearbyAttractions": { "type": "array" },
+        "localCuisine": { "type": "array" },
+        "travelInfo": { "type": "string", "maxLength": 800 },
+        "responsibleTourism": { "type": "string", "maxLength": 800 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isPublished": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "state", "introduction", "bestTimeToVisit", "isPublished", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped notification alert",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "linkPath": { "type": "string", "maxLength": 200 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "actorId", "title", "body", "isRead", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Safety or listing concern report for admin review",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["homestay", "host", "experience", "user"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "details": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "details", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit admin UID entry for server-side rule verification",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "SeedSentinel": {
+      "title": "SeedSentinel",
+      "description": "One-time demonstration catalog initialization marker",
+      "type": "object",
+      "properties": {
+        "seededBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Publicly safe user profile documents"
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Isolated private PII subcollection (email, phone, emergency contact)"
+    },
+    "/hosts/{hostId}": {
+      "schema": { "$ref": "#/entities/HostProfile" },
+      "description": "Host family profiles and verification state"
+    },
+    "/homestays/{homestayId}": {
+      "schema": { "$ref": "#/entities/Homestay" },
+      "description": "Traditional Himalayan homestay listings"
+    },
+    "/rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/Room" },
+      "description": "Rooms associated with homestays"
+    },
+    "/experiences/{experienceId}": {
+      "schema": { "$ref": "#/entities/Experience" },
+      "description": "Cultural and village experiences offered by hosts"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Traveller stay and experience booking requests"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Participant-scoped traveller and host conversation threads"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Messages belonging to a conversation thread"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Guest reviews linked to completed bookings"
+    },
+    "/favorites/{favoriteId}": {
+      "schema": { "$ref": "#/entities/Favorite" },
+      "description": "User-scoped saved homestays, destinations, and experiences"
+    },
+    "/destinations/{destinationId}": {
+      "schema": { "$ref": "#/entities/Destination" },
+      "description": "Himalayan village destination guides"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-scoped activity notifications"
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Listing and safety concern reports"
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted admin role documents"
+    },
+    "/app_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/SeedSentinel" },
+      "description": "One-time demonstration catalog seed sentinel"
+    }
+  }
+}
